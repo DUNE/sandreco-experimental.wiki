@@ -5,34 +5,26 @@ using **WSL2** and **Podman Desktop**, and how to build `sandreco` inside a `san
 
 ---
 ## Table of Contents
-
 - [1. Development Environment Overview](#1-development-environment-overview)
 - [2. Prerequisites](#2-prerequisites)
-  - [2.1 Update WSL](#21-update-wsl)
 - [3. Install a Container Management Application](#3-install-a-container-management-application)
-  - [3.1 Podman Desktop](#31-podman-desktop)
-    - [3.1.1 Podman Setup](#311-podman-setup)
-    - [3.1.2 Check Podman status](#312-check-podman-status)
-    - [3.1.3 Troubleshooting](#313-troubleshooting)
-- [4. Install sand-dev Image](#4-install-sand-dev-image)
-  - [4.1 Using Podman Desktop](#41-using-podman-desktop)
-  - [4.2 Using CLI](#42-using-cli-alternative)
-- [5. Start the sand-dev Container](#5-start-the-sand-dev-container)
-  - [5.1 Podman Desktop](#51-podman-desktop)
-  - [5.2 SSH Connection](#52-start-the-container-method-2-connect-to-a-detached-container-via-ssh)
-  - [5.3 Other environments](#53-other-environment-than-podman-desktop)
-- [6. IDE](#6-ide)
-  - [6.1 Visual Studio Code](#61-visual-studio-code-wip)
-  - [6.2 Visual Studio Community](#62-visual-studio-community-wip)
-- [8. Sandreco](#8-sandreco)
-  - [8.1 Clone sandreco](#81-clone-sandreco)
-  - [8.2 Dependency](#82-dependency-duneanaobj)
-  - [8.3 Build sandreco](#83-build-sandreco)
-  - [8.4 Run sandreco](#84-run-sandreco)
-- [10. Fake-Reco / Fast-Reco](#10-fake-reco--fast-reco)
-- [11. Fake-Reco Test Files](#11-fake-reco-test-files-temporary)
+  - [3.1 Podman Desktop Installation and Setup](#31-podman-desktop-installation-and-setup)
+- [4. Pull `sand-dev` Image](#4-pull-sand-dev-image)
+- [5. Run the `sand-dev` container](#5-run-the-sand-dev-container)
+  - [5.1 Start the Container — GUI Method](#51-start-the-container--gui-method)
+  - [5.2 SSHAccess (detached container)](#52-sshaccess-detached-container)
+  - [5.3 Both interactive and SSH](#53-both-interactive-and-ssh)
+- [6. Setup an IDE](#6-setup-an-ide)
+  - [6.1 Visual Studio Code](#61-visual-studio-code)
+  - [6.2 Visual Studio Community](#62-visual-studio-community)
+- [7. Sandreco](#7-sandreco)
+  - [7.1 Clone sandreco](#71-clone-sandreco)
+  - [7.2 Dependencies](#72-dependencies)
+  - [7.3 Build sandreco](#73-build-sandreco)
+  - [7.4 Run sandreco](#74-run-sandreco)
+- [8. Sandreco operations](#8-sandreco-operations)
+  - [8.1 Fake-Reco / Fast-Reco](#81-fake-reco--fast-reco)
 
----
 
 
 ## 1. Development Environment Overview
@@ -67,9 +59,7 @@ Build and execution are inside the container.
 - WSL2 installed and working
 - Access to baltig.infn.it
 
----
-
-### 2.1 Update WSL
+*How to Update WSL*
 
 Open PowerShell and run:
 
@@ -474,9 +464,9 @@ To transfer files between the host and the `sand-dev` container, you can use SCP
 
 
 
-## 8. Sandreco
+## 7. Sandreco
 
-### 8.1 Clone sandreco
+### 7.1 Clone sandreco
 
 ```bash
 git clone <repository_url>
@@ -485,15 +475,17 @@ cd sandreco
 
 ---
 
-### 8.2 Dependency (duneanaobj)
+### 7.2 Dependencies
 
-#### Note: Deprecated
+#### duneanaobj
+
+**Note: Deprecated**
 
 Repositories (reference only):
 - https://github.com/pe13/duneanaobj
 - https://github.com/DUNE/duneanaobj.git
 
-#### FetchContent cmake
+**FetchContent cmake**
 
 duneanaobj is now installed automatically when building sandreco.
 
@@ -501,7 +493,7 @@ duneanaobj is now installed automatically when building sandreco.
 - Build in a Unix folder, or
 - If the build folder is an NTFS share folder, set it "safe" for git:
  
-### 8.3 Build sandreco
+### 7.3 Build sandreco
 
 Build in a Unix folder (see section 8.2 Dependency).
 
@@ -530,7 +522,7 @@ make install
 
 ---
 
-### 8.3 Run sandreco
+### 7.3 Run sandreco
 
 TODO
 
@@ -538,9 +530,9 @@ TODO
 
 ---
 
-## 9 SANDRECO opearations
+## 8. SANDRECO operations
 
-## 9.1 Fake-Reco / Fast-Reco
+## 8.1 Fake-Reco / Fast-Reco
 
 - Switch sandreco to a branch containing fake-reco
 - Rebuild sandreco
