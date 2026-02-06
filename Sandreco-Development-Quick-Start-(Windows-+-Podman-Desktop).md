@@ -479,27 +479,32 @@ cd sandreco
 
 #### duneanaobj
 
-**Note: Deprecated**
+`duneanaobj` is required to format CAF-like objects into the `sandreco` output files.
+It is hosted at [https://github.com/DUNE/duneanaobj.git](https://github.com/DUNE/duneanaobj.git).
 
-Repositories (reference only):
-- https://github.com/pe13/duneanaobj
-- https://github.com/DUNE/duneanaobj.git
+The current version of `sandreco-experimental` automatically installs `duneanaobj` using the CMake's **FetchContent** Module during the CMake configuration step.
 
-**FetchContent cmake**
+**Note for Windows users:** 
+FetchContent requires  `git` running inside the `sand-dev` container. You may encounter CMake errors if the build directory is mounted on an NTFS volume. According to this Quick Start Guide, this situation occurs if you build in a directory such as:
 
-duneanaobj is now installed automatically when building sandreco.
+```
+/home/sand/sandreco-experimental/build/...
+```
 
-**Note:** FetchContent requires:
-- Build in a Unix folder, or
-- If the build folder is an NTFS share folder, set it "safe" for git:
+To avoid these issues, you can choose one of the following options:
+ - **Build in a Unix filesystem**, for example `/home/sand/build` (recommended).
+
+ - **Build in an NTFS-mounted directory**, but explicitly mark the directory as _safe_ for Git.
+
+  - **Configure the Git user** used inside the container so that Git can operate correctly on the mounted volume.
  
 ### 7.3 Build sandreco
 
-Build in a Unix folder (see section 8.2 Dependency).
+For Windows users, it is strongly recommended to build in a Unix directory inside the container, such as `/home/sand/build`. See  [7.2 Dependencies](#72-dependencies) for details.
 
-Recommended procedure:
 
 ```bash
+# Go to /home/sand (recommended when running the container on Windows)
 mkdir build
 cd build
 cmake -S .. -B .
