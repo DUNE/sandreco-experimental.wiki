@@ -18,7 +18,7 @@ using **WSL2** and **Podman Desktop**, and how to build `sandreco` inside a `san
   - [6.1 Visual Studio Code](#61-visual-studio-code)
   - [6.2 Visual Studio Community](#62-visual-studio-community)
 - [7. Sandreco](#7-sandreco)
-  - [7.1 Clone sandreco](#71-clone-sandreco)
+  - [7.1 Download sandreco](#71-download-sandreco)
   - [7.2 Dependencies](#72-dependencies)
   - [7.3 Build sandreco](#73-build-sandreco)
   - [7.4 Run sandreco](#74-run-sandreco)
@@ -249,7 +249,7 @@ Run the container in detached mode with port 2222 mapped to container's port 22:
 
 ```
  podman run -it -d `
- -v C:\WORKSPACE\REPO\sandreco-experimental:/home/sand/sandreco-experimental:z `
+ -v c:\WORKSPACE\sandreco-experimental:/home/sand/sandreco-experimental:z `
    -p 2222:22 `
    -e USER_SSH_KEY="$(Get-Content $env:USERPROFILE\.ssh\id_ecdsa.pub)" `
    --name sand-dev-ssh `
@@ -289,7 +289,7 @@ If you want both interactive and SSH access, run the container in **detached mod
 
 Use the provided script `create-sand_dev-container.cmd` below.
 
-The script is intended to be run from a PowerShell terminal in Windows in the directory containing  `sandreco-experimental`, `sand-viewer` and `duneanaobj` folders.
+This script is intended to be run from a PowerShell terminal in Windows in the directory containing  `sandreco-experimental`, `sand-viewer` and `duneanaobj` folders.
 
 ```powershell
 @echo off
@@ -415,7 +415,11 @@ Integrated DEvelopment Environment (IDE) can be configured to work with the `san
 
 ### 6.1 Visual Studio Code
 
-_This section is under development and needs to be verified._
+_This section needs to be verified._
+
+**Installation**
+
+Install [Visual Studio Code](https://visualstudio.microsoft.com/it/free-developer-offers/) on the host computer (Windows).
 
 Suggested extensions:
 - Container Tools
@@ -425,10 +429,21 @@ Dev Containers setting:
 
 Dev › Containers: Docker Path = podman
 
+**How-to**
 
-### 6.2 Visual Studio Community (advanced users)
+### 6.2 Visual Studio Community
 
-_This section is expimental and needs to be verified._
+_This section needs to be verified._
+
+**Installation**
+
+Install [Visual Studio Community](https://visualstudio.microsoft.com/it/free-developer-offers/) on the host (Windows).
+
+Options:
+- Workloads → Other sets and tools → Linux, Mac, and Embedded development with C++
+- Language Pack -> disable your language and choose English (recommeded) 
+
+**How-to**
 
 In Visual Studio Community, open the source folder in a new project. 
 
@@ -444,7 +459,7 @@ Then, add a new configuration: Linux-GCC-Release or Linux-GCC-Debug, set the con
  go to the end of the page: click advanced and set *CMake generator* to *Unix Makefiles*.
  
 
-**SCP/SFTP remote connection to SAND-DEV container**
+**SCP/SFTP remote connection to SAND-DEV container (optional)**
 
 To transfer files between the host and the `sand-dev` container, you can use SCP or SFTP clients that support SSH key authentication.
 
@@ -461,16 +476,17 @@ To transfer files between the host and the `sand-dev` container, you can use SCP
 ---
 
 
-
-
-
 ## 7. Sandreco
 
-### 7.1 Clone sandreco
+
+### 7.1 Download `sandreco`
+
+Clone `sandreco-experimental` by running git on the host.
+
+The 
 
 ```bash
-git clone <repository_url>
-cd sandreco
+git clone https://baltig.infn.it/dune/sandreco-experimental.git
 ```
 
 ---
