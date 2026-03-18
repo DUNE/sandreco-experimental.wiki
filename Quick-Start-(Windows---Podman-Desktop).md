@@ -1,4 +1,4 @@
-# Sandreco Development Quick Start (Windows + Podman Desktop)
+# Quick Start (Windows + Podman Desktop)
 
 This guide describes how to set up a `sandreco` development environment on Windows
 using **WSL2** and **Podman Desktop**, and how to build `sandreco` inside a `sand-ci` container.
