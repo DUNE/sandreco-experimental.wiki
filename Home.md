@@ -3,7 +3,7 @@
 ## Development Enviroment
 
 **Quick Start**
-- [Windows + Podman Desktop](windows-podman.md)
+- [Windows + Podman Desktop](windows-podman)
 - *(Add other environments here — e.g., Linux, macOS, Docker, etc.)*
 
 ## SANDRECO Modules 
