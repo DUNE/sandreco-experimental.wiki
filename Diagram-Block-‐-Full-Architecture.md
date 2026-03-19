@@ -13,7 +13,7 @@ end
 
 %% MODULES
 
-subgraph SANDSIM["SAND RECO"]
+subgraph SANDSIM["SAND SIM"]
   %% direction TB
   EDEPREADER[edep-reader]
   TGEOM[ROOT<br>TGeoM]
@@ -72,7 +72,7 @@ end
 
 %% MODULES
 
-subgraph SANDSIM["SAND SIM"]
+subgraph SANDRECO["SAND RECO"]
   %% direction TB
   SPILL_SL1[SPILL<br>SLICER]
   SPILL_SL2[SPILL<br>SLICER]
