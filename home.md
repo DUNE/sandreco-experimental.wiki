@@ -18,6 +18,5 @@ prototype to the full SANDRECO system, adding modules, and data flows.
 
 **Block Diagrams**
 
-- [Minimal System]()
-- [Extended Modules](...)
+- Minimal System
 - [Full Architecture](Diagram-Block-%E2%80%90-Full-Architecture)
