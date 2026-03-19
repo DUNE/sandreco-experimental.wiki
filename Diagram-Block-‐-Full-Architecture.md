@@ -13,7 +13,7 @@ end
 
 %% MODULES
 
-subgraph SANDSIM["SAND SIM"]
+subgraph SANDSIM["SAND RECO"]
   %% direction TB
   EDEPREADER[edep-reader]
   TGEOM[ROOT<br>TGeoM]
