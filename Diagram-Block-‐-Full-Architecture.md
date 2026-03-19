@@ -1,17 +1,17 @@
-
 ```mermaid
 
 flowchart LR
 
-%% INTERFACE FILES
-
-subgraph INPUT["I/O"]
-  %% direction TB
+subgraph INPUT[" "]
   EDEPFILE[("edep-sim<br>file")]
   GDML[(GDML)]
 end
 
-%% MODULES
+subgraph OUTPUT[" "]
+  CALO_DGT[("ecal<br>digits")]
+  TRK_DGT[("tracker<br>digits")]
+  LAR_DGT[("grain<br>digits<br>(images)")]
+end
 
 subgraph SANDSIM["SAND SIM"]
   %% direction TB
@@ -27,16 +27,11 @@ subgraph SANDSIM["SAND SIM"]
   LAR_DGTZER[grain<br>digitizer]
 end
 
-
-subgraph OUTPUT["I/O"]
-  %% direction TB
-  CALO_DGT[("ecal<br>digits")]
+%% I/O OUTPUT %%%%%%%%%%%%%%%%%%%%%%%%%
   TRK_DGT[("tracker<br>digits")]
   LAR_DGT[("grain<br>digits<br>(images)")]
-end
 
-
-%% LINKS
+%% LINKS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 EDEPFILE --> EDEPREADER
 EDEPFILE --> TGEOM
@@ -53,6 +48,14 @@ EDEPREADER --> CALO_DGTZER
 CALO_DGTZER --> CALO_DGT
 TRK_DGTZER --> TRK_DGT
 LAR_DGTZER --> LAR_DGT
+
+%% STYLES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+classDef noBox fill:transparent,stroke:transparent;
+classDef noBox fill:none,stroke:none,color:black;
+
+class INPUT,OUTPUT noBox
+
 ```
 
 ________________________________________________________________________________________________
@@ -63,14 +66,17 @@ flowchart LR
 
 %% INTERFACE FILES
 
-subgraph INPUT["I/O"]
+subgraph INPUT[" "]
   %% direction TB
   CALO_DGT[("ecal<br>digits")]
   TRK_DGT[("tracker<br>digits")]
   LAR_DGT[("grain<br>digits<br>(images)")]
 end
 
-%% MODULES
+subgraph OUTPUT[" "]
+  %% direction TB
+  SANDOUT[("SANDRECO<br>output files<br>(TBD)")]
+end
 
 subgraph SANDRECO["SAND RECO"]
   %% direction TB
@@ -84,10 +90,8 @@ subgraph SANDRECO["SAND RECO"]
   MERGE[Combined<br>Analysis]
 end
 
-subgraph OUTPUT["I/O"]
-  %% direction TB
-  SANDOUT[("SANDRECO<br>output files<br>(TBD)")]
-end
+
+%% LINKS
 
 CALO_DGT --> SPILL_SL1
 TRK_DGT --> SPILL_SL2
@@ -107,7 +111,12 @@ CALO_RECO --> SANDOUT
 TRK_RECO --> SANDOUT
 LAR_RECO --> SANDOUT
 
-%% LINKS
 
+%% STYLES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% classDef noBox fill:transparent,stroke:transparent;
+classDef noBox fill:none,stroke:none,color:black;
+
+class INPUT,OUTPUT noBox
 
 ```
