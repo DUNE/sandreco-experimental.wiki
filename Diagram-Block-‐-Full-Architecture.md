@@ -1,135 +1,56 @@
+
 ```mermaid
 
 flowchart LR
 
-%% ---------------------
-%% DEFINIZIONE STILI
-%% ---------------------
+%% INTERFACE FILES
 
-%% Giallo con bordo rosso (come i box GENIE, DIGI, RECO COMB)
-classDef yellowRed fill:#fff89a,stroke:#d00000,stroke-width:2px,color:#000;
-
-%% Verde con bordo giallo (digitizers, reco steps)
-classDef greenYellow fill:#b7ff9a,stroke:#ffd000,stroke-width:2px,color:#000;
-
-%% Bordo tratteggiato rosso (per il flusso ND SIM/RECO)
-classDef dashedRed stroke:#d00000,stroke-width:2px,stroke-dasharray: 5 5;
-
-%% Grigino neutro per input/output
-classDef io fill:#e8e8e8,stroke:#888,stroke-width:1px,color:#000;
-
-%% ---------------------
-%% GRAFICO
-%% ---------------------
-
-subgraph INPUTS[ ]
-  direction TB
-  MC[MC Truth]
-  ED[Energy Deposits]
-  GEO["SAND Geometry (GDML)"]
+subgraph INPUT["I/O"]
+  %% direction TB
+  EDEPFILE[("edep-sim<br>file")]
+  GDML[(GDML)]
 end
 
-subgraph SIM["ND SIM / RECO"]
-  direction TB
-  GENIE[GENIE Reader]
-  EDEP[EDEP Reader]
-  ROOT[ROOT TGeoM]
-  GEOINFO[Geo Info]
+%% MODULES
+
+subgraph SANDSIM["SAND SIM"]
+  %% direction TB
+  EDEPREADER[edep-reader]
+  TGEOM[ROOT TGeoM]
+  GEOINFO[geoinfo]
+
+  TRK_DGTZER[tracker<br>digitizer]
+  CALO_DGTZER[calorimeter<br>digitizer]
+
+  OPTSIM[optical<br>simulation]
+
+  LAR_DGTZER[grain<br>digitizer]
 end
 
-subgraph DIGI["Digitizers"]
-  direction TB
-  TRKDIGI[Tracker Digitizer]
-  ECALDIGI[ECAL Digitizer]
-  OPTIC[Optical Simulation]
-  GRAINDIGI[Grain Digitizer]
+
+subgraph OUTPUT["I/O"]
+  %% direction TB
+  CALO_DGT[("ecal<br>digits")]
+  TRK_DGT[("tracker<br>digits")]
+  LAR_DGT[("grain<br>digits<br>(images)")]
 end
 
-subgraph SLICERS["Spill Slicers"]
-  direction TB
-  SPL1[Spill Slicer]
-  SPL2[Spill Slicer]
-end
 
-subgraph RECO["Reconstruction"]
-  direction TB
-  TRKRECO[Tracker Reco]
-  ECALRECO[ECAL Reco]
-  GRAINRECO[Grain Reco]
+%% LINKS
 
-  TRKINFO[Tracker Full Reco Info]
-  ECALINFO[ECAL Full Reco Info]
-  GRAININFO[Grain Full Reco Info]
-end
+EDEPFILE --> EDEPREADER
+EDEPFILE --> TGEOM
+GDML --> GEOINFO
 
-subgraph COMBGRP["Combined Reco"]
-  direction TB
-  COMB[Combined Reco]
-  TRKSTREAMER[Tracker Streamer]
-  ECALSTREAMER[ECAL Streamer]
-  CAFSTREAMER[CAF Streamer]
-end
+GEOINFO --> OPTSIM
+EDEPREADER --> OPTSIM
+TGEOM --> OPTSIM
+OPTSIM --photons--> LAR_DGTZER
 
-subgraph OUT["Output"]
-  direction TB
-  SANDOUT[sandreco output]
-  CAFMAKER[CAF Maker]
-  CAFFILES[CAF files]
-end
+EDEPREADER --> TRK_DGTZER
+EDEPREADER --> CALO_DGTZER
 
-%% ---------------------
-%% CONNESSIONI
-%% ---------------------
-
-MC --> GENIE
-ED --> EDEP
-GEO --> ROOT
-GEO --> GEOINFO
-
-GENIE --> TRKDIGI
-GENIE --> ECALDIGI
-
-EDEP --> OPTIC
-OPTIC --> GRAINDIGI
-
-TRKDIGI --> SPL1
-ECALDIGI --> SPL1
-GRAINDIGI --> SPL2
-
-SPL1 --> TRKRECO
-SPL1 --> ECALRECO
-SPL2 --> GRAINRECO
-
-TRKRECO --> TRKINFO
-ECALRECO --> ECALINFO
-GRAINRECO --> GRAININFO
-
-TRKINFO --> COMB
-ECALINFO --> COMB
-GRAININFO --> COMB
-
-COMB --> TRKSTREAMER
-COMB --> ECALSTREAMER
-COMB --> CAFSTREAMER
-
-CAFSTREAMER --> SANDOUT
-SANDOUT --> CAFMAKER
-CAFMAKER --> CAFFILES
-
-%% ---------------------
-%% ASSEGNAZIONE CLASSI COLORATE
-%% ---------------------
-
-%% Input/Output
-class MC,ED,GEO,CAFFILES,SANDOUT,CAFMAKER io;
-
-%% Giallo con bordo rosso
-class GENIE,EDEP,ROOT,GEOINFO,COMB,TRKSTREAMER,ECALSTREAMER,CAFSTREAMER yellowRed;
-
-%% Verde con bordo giallo (digitizers e reco)
-class TRKDIGI,ECALDIGI,OPTIC,GRAINDIGI,SPL1,SPL2,TRKRECO,ECALRECO,GRAINRECO,TRKINFO,ECALINFO,GRAININFO greenYellow;
-
-%% Bordi tratteggiati rossi lungo il flusso ND SIM / RECO
-class GENIE,EDEP,ROOT,GEOINFO dashedRed;
-
+CALO_DGTZER --> CALO_DGT
+TRK_DGTZER --> TRK_DGT
+LAR_DGTZER --> LAR_DGT
 ```
