@@ -9,6 +9,7 @@ title: Development Plan
 # V1.3 (2026 Q4) - Fast Reconstruction - Separated workflow for each subdetector + Combined analysis
 
 # V2 (TBD) - Full Implementation
+
 ```mermaid
 
 flowchart LR
