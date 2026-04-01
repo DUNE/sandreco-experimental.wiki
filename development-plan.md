@@ -46,7 +46,7 @@ subgraph OUTPUT[" "]
   LAR_DGT[("grain<br>digits<br>(images)")]
 end
 
-subgraph SANDSIM["SAND SIM"]
+subgraph SANDSIM["Simulation"]
   %% direction TB
   EDEPREADER[edep-reader]
   TGEOM[ROOT<br>TGeoM]
@@ -62,7 +62,7 @@ end
 
 %% I/O OUTPUT %%%%%%%%%%%%%%%%%%%%%%%%%
   TRK_DGT[("tracker<br>digits")]
-  LAR_DGT[("grain<br>digits<br>(images)")]
+  LAR_DGT[("grain<br>digits")]
 
 %% LINKS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -103,15 +103,10 @@ subgraph INPUT[" "]
   %% direction TB
   CALO_DGT[("ecal<br>digits")]
   TRK_DGT[("tracker<br>digits")]
-  LAR_DGT[("grain<br>digits<br>(images)")]
+  LAR_DGT[("grain<br>digits")]
 end
 
-subgraph OUTPUT[" "]
-  %% direction TB
-  SANDOUT[("SANDRECO<br>output files<br>(TBD)")]
-end
-
-subgraph SANDRECO["SAND RECO"]
+subgraph SANDRECO["Reconstruction"]
   %% direction TB
   SPILL_SL1[SPILL<br>SLICER]
   SPILL_SL2[SPILL<br>SLICER]
@@ -120,9 +115,19 @@ subgraph SANDRECO["SAND RECO"]
   CALO_RECO[calorimeter<br>reco]
   LAR_RECO[grain<br>reco]
 
-  MERGE[Combined<br>Analysis]
+  COMB_ANA[Combined<br>Analysis]
 end
 
+subgraph OUTPUT[" "]
+  direction LR
+  ANA_OBJ[("analysis<br>objects")]
+  %% CAL_OBJ[("calibration<br>objects")]
+  ANY_OBJ[("other<br>objects")]
+end
+
+subgraph CAF[" "]
+  CAFMAKER[ ]
+end
 
 %% LINKS
 
@@ -134,22 +139,32 @@ SPILL_SL1 --> CALO_RECO
 SPILL_SL2 --> TRK_RECO
 SPILL_SL3 --> LAR_RECO
 
-CALO_RECO --> MERGE
-TRK_RECO --> MERGE
-LAR_RECO --> MERGE
+CALO_RECO --> COMB_ANA
+TRK_RECO --> COMB_ANA
+LAR_RECO --> COMB_ANA
 
-MERGE --> SANDOUT
+COMB_ANA --> ANA_OBJ
 
-CALO_RECO --> SANDOUT
-TRK_RECO --> SANDOUT
-LAR_RECO --> SANDOUT
+CALO_RECO --> ANA_OBJ
+TRK_RECO --> ANY_OBJ
+TRK_RECO --> ANA_OBJ
+LAR_RECO --> ANA_OBJ
 
+ANA_OBJ --caf--> CAFMAKER
 
 %% STYLES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+style CAFMAKER stroke:none
+
+%% Stile per far sembrare il nodo una linea
+%% style LINE fill:none,stroke:#000,width:2px,height:300px
+
 %% classDef noBox fill:transparent,stroke:transparent;
 classDef noBox fill:none,stroke:none,color:black;
+classDef nullObj fill:none,stroke:none,width:1px,height:1px;
 
 class INPUT,OUTPUT noBox
+class CAFMAKER,CAF nullObj
+
 
 ```
