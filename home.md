@@ -24,7 +24,7 @@ SANDRECO --> ANA_OBJ[("analysis<br>objects")]
 ANA_OBJ --> CAFMAKER["ND CAF Maker"]
 CAFMAKER --> CAFFILE[("CAF<br>files")]
 
-REP_DUNEANAOBJ["<a href=github.com/DUNE/duneanaobj>duneanaobj<br>data model</a>"]
+REP_DUNEANAOBJ["<a href=https://github.com/DUNE/duneanaobj>duneanaobj<br>data model</a>"]
 REP_DUNEANAOBJ --> SANDRECO
 REP_DUNEANAOBJ --> CAFMAKER
 %% STYLES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
