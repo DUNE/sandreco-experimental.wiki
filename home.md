@@ -1,9 +1,9 @@
 # SANDRECO
 
 **SANDRECO** performs event simulation and reconstruction for the **SAND detector** within the DUNE Near Detector complex. 
-It is built on a modular framework ([`ufw`](baltig.infn.it/dune/ufw)) and is designed to be developed and deployed within a containerized environment ([`sand-ci`](baltig.infn.it/dune/sand-ci)), using `json`-based configuration files to define processing workflows.
+It is built on a modular framework ([`ufw`](https://baltig.infn.it/dune/ufw)) and is designed to be developed and deployed within a containerized environment ([`sand-ci`](https://baltig.infn.it/dune/sand-ci)), using `json`-based configuration files to define processing workflows.
 
-The main output of a production job is an analysis-level `.root` file, consistent with the DUNE [CAF](github.com/DUNE/duneanaobj) format and containing only the SAND-specific portion of the full CAF. 
+The main output of a production job is an analysis-level `.root` file, consistent with the DUNE [CAF](https://github.com/DUNE/duneanaobj) format and containing only the SAND-specific portion of the full CAF. 
 
 ## System Architecture
 
