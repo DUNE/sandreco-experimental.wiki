@@ -6,6 +6,17 @@ title: Near Detector workflow
 SANDRECO is integrated into the **Near Detector Sim/Reco workflow**.
 
 ```mermaid
+%%{init: {
+  "flowchart": {
+    "nodeSpacing": 30,
+    "rankSpacing": 25,
+    "curve": "linear"
+  },
+  "themeVariables": {
+    "fontSize": "25px"
+  }
+}}%%
+
 %%---
 %%config:
 %%  layout: elk
@@ -15,48 +26,52 @@ flowchart LR
 
 subgraph NDINPUT[" "]
   direction TB
-    DK2NU[("neutrino<br>fluxes<br><small><i>DK2NU</i>")] 
+    DK2NU[("ν fluxes<br><small><i>DK2NU</i>")] 
     CSEC[("cross<br>sections<br><small><i>xml</i>")]
-    GDML[(Geometry<br><small><i>GDML)] 
+    GDML[(geometry<br><small><i>GDML)] 
 end
 
-DK2NU --> GENIESTAGE["GENIE<br>STAGE"]
+GENIESTAGE["GENIE<br>STAGE"]
+GTRAC[("ν int<br><small><i>GTRAC</i>")] 
+EDEPSIM["EDEP-SIM"]  
+
+DK2NU --> GENIESTAGE
 CSEC --> GENIESTAGE
 GDML --> GENIESTAGE
 
 GENIESTAGE --> 
-GTRAC[("neutrino<br>interactions<br><small><i>GTRAC</i>")] -->
- EDEPSIM["EDEP-SIM"]  
- 
+GTRAC -->EDEPSIM
 
 GDML -->EDEPSIM 
 EDEPSIM --> EDEPFILE_BEAM
 
-ROCKFLOW[<small><i>same as<br>for beam ν] --> EDEPFILE_ROCK
-
 subgraph SPILLINPUT[" "]
-  EDEPFILE_BEAM[("edep file<br><small><i>entry = nu int")]
-  EDEPFILE_ROCK[("edep file<br><small><i>entry = nu int")]
+  EDEPFILE_BEAM[("edep file<br><small><i>entry: ν int")]
+  EDEPFILE_ROCK[(<small><i>same workflow<br>as for beam ν)]
   EDEPFILE_CR[(" ")]
 end
 
-EDEPFILE_BEAM --beam nu--> SPILLBUILDER["SPILL<br>BUILDER"]
-EDEPFILE_ROCK --rock nu--> SPILLBUILDER
-EDEPFILE_CR[<small><i>...]  -.cosmic<br>rays.-> SPILLBUILDER
+EDEPFILE_BEAM --beam ν--> SPILLBUILDER["SPILL<br>BUILDER"]
+EDEPFILE_ROCK --rock ν--> SPILLBUILDER
+EDEPFILE_CR[" "]  -.cosmic<br>rays.-> SPILLBUILDER
 
 SPILLBUILDER --> EDEPFILE4
-EDEPFILE4[("edep file<br><small><i>entry = spill")] --> SANDRECO["SANDRECO"]
 
-SANDRECO --> ANA_OBJ[("analysis<br>objects")]
+subgraph SPILL_OUT[" "]
+  EDEPFILE4[("edep file<br><small><i>entry: spill")] --> SANDRECO["SANDRECO"]
 
+  SANDRECO --> ANA_OBJ[("analysis<br>objects")]
+  NDLAR[NDLAr workflow]
+  TMS[TMS workflow]
+  
+end
+
+SPILLBUILDER -..->NDLAR -..->CAFMAKER
+  SPILLBUILDER -..->TMS -..->CAFMAKER
 
 ANA_OBJ --> CAFMAKER["ND CAF<br>Maker"]
 CAFMAKER --> CAFFILE[("CAF<br>files")]
 
-NDLAR[NDLAr workflow]
-TMS[TMS workflow]
-SPILLBUILDER -..->NDLAR -..->CAFMAKER
-SPILLBUILDER -..->TMS -..->CAFMAKER
 
 %% GDML --> SANDRECO
 
@@ -65,8 +80,8 @@ SPILLBUILDER -..->TMS -..->CAFMAKER
 classDef noBox fill:none,stroke:none;
 classDef nullObj fill:none,stroke:none,width:1px,height:1px;
 
-class ROCKFLOW,EDEPFILE_CR,REPO_DUNEANAOBJ,NDLAR,TMS noBox
-class NDINPUT,SPILLINPUT nullObj
+class EDEPFILE_ROCK,EDEPFILE_CR,REPO_DUNEANAOBJ,NDLAR,TMS noBox
+class NDINPUT,SPILLINPUT,SPILL_OUT, nullObj
 
 %% LINKS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -121,7 +136,7 @@ class EDEPFILE_CR noBox
 class NDINPUT nullObj
 ```
 
-## SPILL BUILDER Stage
+## SPILL BUILDER
 
 ```mermaid
 flowchart LR
