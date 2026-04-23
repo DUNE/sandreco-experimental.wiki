@@ -7,7 +7,7 @@
     "curve": "linear"
   },
   "themeVariables": {
-    "fontSize": "25px"
+    "fontSize": "20px"
   }
 }}%%
 
@@ -54,8 +54,8 @@ ANA_OBJ --> CAFMAKER["ND CAF<br>Maker"]
 CAFMAKER --> CAFFILE[("CAF<br>files")]
 
 
-EDEPFILE_BEAM -.[NDLAr workflow].->CAFMAKER
-EDEPFILE_BEAM -.[TMS workflow].->CAFMAKER
+EDEPFILE_BEAM -.[NDLAr workflow]...->CAFMAKER
+EDEPFILE_BEAM -.[TMS workflow]...->CAFMAKER
 
 %% GDML --> SANDRECO
 
