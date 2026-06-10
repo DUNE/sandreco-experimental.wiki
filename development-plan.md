@@ -10,7 +10,7 @@ This is the first tagged version of sandreco-experimental ([v1.0.0](https://balt
 
 ![Screenshot_2026-04-01_alle_09.19.08](/dune/sandreco-experimental/-/wikis/uploads/2882aeba65f03f7d2f5d252d2af3c8ca/Screenshot_2026-04-01_alle_09.19.08.png){width="900" height="507"}
 
-# V1.0.x - Functional Prototype (fake-reco) 
+# V1.0.x - Functional Prototype (fake-reco + copy-truth) 
 
 Here, the `fake_reco` module is split into two different modules: one for copying MC truth and one for the reco, which is still a "fake" reconstruction. In this way, only the reco module will be updated following the development of the reconstruction algorithms.
 
