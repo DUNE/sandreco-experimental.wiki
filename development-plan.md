@@ -23,7 +23,7 @@ In this version, the `fast_reco` module is implemented, where a smearing is appl
 ![Screenshot_2026-04-01_alle_09.25.07](/dune/sandreco-experimental/-/wikis/uploads/b343015032f80d73b6aa2e4c1326eca5/Screenshot_2026-04-01_alle_09.25.07.png){width="900" height="507"}
 
 
-# V1.3 (2026 Q4) - Fast Reconstruction - Separated workflow for each subdetector + Combined analysis
+# V1.x (2026 Q4) - Fast Reconstruction - Separated workflow for each subdetector + Combined analysis
 
 The reconstruction module is split into three separate modules, one per subdetector.
 
