@@ -10,20 +10,25 @@ This is the first tagged version of sandreco-experimental ([v1.0.0](https://balt
 
 ![Screenshot_2026-04-01_alle_09.19.08](/dune/sandreco-experimental/-/wikis/uploads/2882aeba65f03f7d2f5d252d2af3c8ca/Screenshot_2026-04-01_alle_09.19.08.png){width="900" height="507"}
 
-# V1.1 - Fast Reconstruction - full detector
+# V1.0.x - Functional Prototype (fake-reco) 
 
 Here, the `fake_reco` module is split into two different modules: one for copying MC truth and one for the reco, which is still a "fake" reconstruction. In this way, only the reco module will be updated following the development of the reconstruction algorithms.
 
 ![Screenshot_2026-04-01_alle_09.21.49](/dune/sandreco-experimental/-/wikis/uploads/069a54802c84f4e699f0e427e0f36672/Screenshot_2026-04-01_alle_09.21.49.png){width="900" height="507"}
 
-# V1.2 (2026 Q3) - Fast Reconstruction - Separated workflow for each subdetector
+# V1.1 - Fast Reconstruction - full detector
 
 In this version, the `fast_reco` module is implemented, where a smearing is applied to the reconstructed common quantities (i.e. `SRInteraction`, `SRRecoParticle`).
 
 ![Screenshot_2026-04-01_alle_09.25.07](/dune/sandreco-experimental/-/wikis/uploads/b343015032f80d73b6aa2e4c1326eca5/Screenshot_2026-04-01_alle_09.25.07.png){width="900" height="507"}
 
+# V1.2 (2026 Q3) - Fast Reconstruction - Separated workflow for each subdetector
 
-# V1.x (2026 Q4) - Fast Reconstruction - Separated workflow for each subdetector + Combined analysis
+The reconstruction module is split into three separate modules, one per subdetector.
+
+![Screenshot_2026-04-01_alle_09.26.23](/dune/sandreco-experimental/-/wikis/uploads/v1.2/v1.2.png){width="900" height="507"}
+
+# V1.x (2026 Q4) - Fast Reconstruction - Combined analysis
 
 The reconstruction module is split into three separate modules, one per subdetector.
 
