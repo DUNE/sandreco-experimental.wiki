@@ -30,41 +30,23 @@ Job submission script (runs a job with latest tagged version of sandreco):
 
 ```bash
 #!/bin/bash
-
 #
-
 #SBATCH --job-name=<job name>
-
 #SBATCH --output=<path/to/logs.log>
-
 #SBATCH --partition=bare-metal-nodes
-
 #SBATCH --mem=128G
-
 #SBATCH --ntasks=4 
-
 #SBATCH --gres=gpu:1
-
 	  
 
 DUNE_PATH=/storage-hpc/dune/
-
 PROD_DIR=$DUNE_PATH/<path/to/prodddir>/
 
-	  
-
 apptainer run --nv --no-home \
-
           --bind $PROD_DIR/weights:/home/sand/weights \
-
           --bind $PROD_DIR/prods:/home/sand/prods \
-
           --bind $PROD_DIR/scripts:/home/sand/scripts \
-
           --bind </path/to/edepsim/input/directory>:/home/sand/input \
-
           $DUNE_PATH/sandreco-images/sand-prod-nv_latest.sif \
-
           ufwrun /home/sand/configs/<configfile.json
-
 ```
