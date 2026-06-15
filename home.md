@@ -213,7 +213,13 @@ For a detailed technical description, please refer to the [SANDRECO Development 
 ## Quick Start
 
 **Set up the Development Enviroment**
+
 - [Windows + Podman Desktop](Quick-Start-(Windows---Podman-Desktop))
+
+- Linux with docker/podman Follow the instructions [here](https://baltig.infn.it/dune/sand-ci#using-the-sand-dev-container)
+
+- Bare Metal AL9: consult [the CI repo](https://baltig.infn.it/dune/sand-ci) and reproduce the steps to create your environment. Should work on Fedora as well with minimal variations.
+
 - *(Add other environments here — e.g., Linux, macOS, Docker, etc.)*
 
 
