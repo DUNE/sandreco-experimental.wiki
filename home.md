@@ -216,12 +216,11 @@ For a detailed technical description, please refer to the [SANDRECO Development 
 
 - [Windows + Podman Desktop](Quick-Start-(Windows---Podman-Desktop))
 
-- [Linux with docker or podman](https://baltig.infn.it/dune/sand-ci#using-the-sand-dev-container)
+- [Linux with docker or podman](https://baltig.infn.it/dune/sand-ci#using-the-sand-dev-container) `podman` can be substituted to `docker` in all the commands.
 
-- Bare Metal AL9: consult [the CI repo](https://baltig.infn.it/dune/sand-ci) and reproduce the steps to create your environment. Should work on Fedora as well with minimal variations.
+- Bare Metal AL9: consult [the CI repo](https://baltig.infn.it/dune/sand-ci) and reproduce the steps in the Dockerfile(s) to create your environment. Should work on Fedora as well with minimal variations.
 
-- *(Add other environments here — e.g., Linux, macOS, Docker, etc.)*
-
+- [HPC Bubble slurm + apptainer](Quick-Start-(HPC))
 
 # FOR DEVELOPERS
 
