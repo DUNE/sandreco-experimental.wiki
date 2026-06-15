@@ -14,62 +14,57 @@ apptainer pull baltig.infn.it:4567/dune/sand-ci/sand-prod-nv
 
 Folder structure
 
-	  ```
+```
 
-	  prod-folder
+prod-folder
+  	|___ [input]	  # contains edepsim file, may be stored somewhere else
+  	|___ [weights]    # volumereco weights if weights are not precomputed and stored somewhere else
+  	|___ configs      # contains .json config files and bash scripts if needed
+  	|___ logs
+  	|___ prods
 
-	  	|___ [input]	  # contains edepsim file, may be stored somewhere else
+```
 
-	  	|___ [weights]    # volumereco weights if weights are not precomputed and stored somewhere else
-
-	  	|___ configs      # contains .json config files and bash scripts if needed
-
-	  	|___ logs
-
-	  	|___ prods
-
-	  ```
 Job submission script (runs a job with latest tagged version of sandreco):
 	  
 
-	  ```bash
+```bash
+#!/bin/bash
 
-	  #!/bin/bash
+#
 
-	  #
+#SBATCH --job-name=<job name>
 
-	  #SBATCH --job-name=<job name>
+#SBATCH --output=<path/to/logs.log>
 
-	  #SBATCH --output=<path/to/logs.log>
+#SBATCH --partition=bare-metal-nodes
 
-	  #SBATCH --partition=bare-metal-nodes
+#SBATCH --mem=128G
 
-	  #SBATCH --mem=128G
+#SBATCH --ntasks=4 
 
-	  #SBATCH --ntasks=4 
-
-	  #SBATCH --gres=gpu:1
-
-	  
-
-	  DUNE_PATH=/storage-hpc/dune/
-
-	  PROD_DIR=$DUNE_PATH/<path/to/prodddir>/
+#SBATCH --gres=gpu:1
 
 	  
 
-	  apptainer run --nv --no-home \
+DUNE_PATH=/storage-hpc/dune/
 
-	                --bind $PROD_DIR/weights:/home/sand/weights \
+PROD_DIR=$DUNE_PATH/<path/to/prodddir>/
 
-	  	          --bind $PROD_DIR/prods:/home/sand/prods \
+	  
 
-	                --bind $PROD_DIR/scripts:/home/sand/scripts \
+apptainer run --nv --no-home \
 
-	                --bind </path/to/edepsim/input/directory>:/home/sand/input \
+          --bind $PROD_DIR/weights:/home/sand/weights \
 
-	                $DUNE_PATH/sandreco-images/sand-prod-nv_latest.sif \
+          --bind $PROD_DIR/prods:/home/sand/prods \
 
-	                ufwrun /home/sand/configs/<configfile.json
+          --bind $PROD_DIR/scripts:/home/sand/scripts \
 
-	  ```
+          --bind </path/to/edepsim/input/directory>:/home/sand/input \
+
+          $DUNE_PATH/sandreco-images/sand-prod-nv_latest.sif \
+
+          ufwrun /home/sand/configs/<configfile.json
+
+```
