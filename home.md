@@ -36,7 +36,7 @@ class REP_DUNEANAOBJ noBox
 
 ```
 
-You can find a description of the data fields filled at present [here](../tree/main/src/processes/fake_reco/fields.md).
+You can find a description of the data fields filled at present [here](../../tree/main/src/processes/fake_reco/fields.md).
 
 SANDRECO features a modular architecture designed for maximum flexibility and scalability. A  **generic workflow**  is illustrated in the figure below.
 
