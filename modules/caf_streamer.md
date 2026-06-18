@@ -14,7 +14,7 @@ config:
 ---
 flowchart LR
 
-    caf_streamer["sand::caf::caf_streamer"]
+    caf_streamer["sand::caf::caf_streamer<br/>→ tree: caftree<br/>→ uri: file.edep.root"]
 
     subgraph write["write"]
         caf_wrapper["sand::caf::caf_wrapper"]
@@ -36,7 +36,7 @@ flowchart LR
 
 ## JSON Configuration
  - `tree`: "cafTree"
-  - `uri`: "output.caf.root",
+ - `uri`: "output.caf.root",
 
 ```json
   "run": [
