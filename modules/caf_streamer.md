@@ -28,9 +28,8 @@ flowchart LR
     classDef prodsNode   stroke:#4ade80,fill:#f0fdf4
     classDef reqsNode    stroke:#818cf8,fill:#eef2ff
  
-    class caf_wrapper  prodsNode
+    class caf_wrapper prodsNode
     class caf_streamer processNode
-
 ```
 
 
