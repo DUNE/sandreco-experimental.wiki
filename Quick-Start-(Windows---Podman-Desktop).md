@@ -454,18 +454,23 @@ ii) open the source folder in a new project.
     A CMake generation automatically starts in the Output window 
     and eventually fails, please ignore. 
 
-iii) Configure a Remote SSH Connection to the `sand-dev` container
+iii) Set a Target System (SSH Connection to `sand-dev` container)
 
-     Tools -> Options
+     In the Standard Toolbar there is a select box with the Target System (usually Local Machine) -> open the select box ad choose "Manage connections.." -> Add
 
 Configure an SSH target:
-- host: localhost
-- port: 2222
-- user: root
-- key: select the file containng the id_ecdsa private key generated before
+- Host Name: localhost
+- Port: 2222
+- Username: root
+- Authentication Type: Private Key
+- Private Key File: select the file containng the id_ecdsa private key generated before
 
-Then, add a new configuration: Linux-GCC-Release or Linux-GCC-Debug, set the configuration in this way:
- go to the end of the page: click advanced and set *CMake generator* to *Unix Makefiles*.
+iv) Set the Configuration
+    add a new configuration: Linux-GCC-Release or Linux-GCC-Debug, 
+    set the configuration in this way:
+    
+    go to the end of the page: click advanced and set *CMake generator* 
+    to *Unix Makefiles*.
  
 
 **SCP/SFTP remote connection to SAND-DEV container (optional)**
