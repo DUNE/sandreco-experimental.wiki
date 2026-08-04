@@ -439,15 +439,24 @@ _This section needs to be verified._
 
 Install [Visual Studio Community](https://visualstudio.microsoft.com/it/free-developer-offers/) on the host (Windows).
 
-Options:
+Installation options:
 - Workloads → Other sets and tools → Linux, Mac, and Embedded development with C++
 - Language Pack -> disable your language and choose English (recommeded) 
 
-**How-to**
+**Edit/Build the project with Visual Studio Community**
 
-In Visual Studio Community, open the source folder in a new project. 
+i) Run Visual Studio Community
 
-Set up a remote SSH connection to the `sand-dev` container, as follows:
+ii) open the source folder in a new project.
+ 
+    File -> Open -> Folder ... select the project folder
+
+    A CMake generation automatically starts in the Output window 
+    and eventually fails, please ignore. 
+
+iii) Configure a Remote SSH Connection to the `sand-dev` container
+
+     Tools -> Options
 
 Configure an SSH target:
 - host: localhost
