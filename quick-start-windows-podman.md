@@ -17,6 +17,7 @@ How to set up a `sandreco` development environment on Windows with **WSL2** and
 - [6. Setup an IDE](#6-setup-an-ide)
   - [6.1 Visual Studio Code](#61-visual-studio-code)
   - [6.2 Visual Studio Community](#62-visual-studio-community)
+  - [6.3 SCP/SFTP file transfer](#63-scpsftp-file-transfer)
 - [7. Sandreco](#7-sandreco)
   - [7.1 Download sandreco](#71-download-sandreco)
   - [7.2 Dependencies](#72-dependencies)
@@ -93,6 +94,16 @@ podman-machine-default    Running    2
 If the status is `STOPPED`, start the machine. If it is `INSTALLED BUT NOT READY`,
 initialize and start it.
 
+**Test the setup**
+
+Run the example container offered by Podman Desktop, or from PowerShell:
+
+```powershell
+podman run --rm quay.io/podman/hello:latest
+```
+
+If it fails with `crun: controller 'pids' is not available`, apply the workaround below.
+
 > **⚠️ Temporary workaround (added 2026-10-06): `crun: controller 'pids' is not available`**
 >
 > If containers fail to start with this error, you are hitting a known regression in recent WSL
@@ -107,20 +118,13 @@ initialize and start it.
 > podman machine ssh
 > ```
 >
-> Inside the Podman Machine:
+> Inside the VM:
 >
 > ```bash
 > mkdir -p ~/.config/containers/containers.conf.d
 > printf '[containers]\ncgroups = "disabled"\n' > ~/.config/containers/containers.conf.d/cgroups.conf
 > systemctl --user restart podman.socket
 > exit
-> ```
->
-> Restart the Podman Machine
->
-> ```powershell
-> podman machine stop
-> podman machine start
 > ```
 >
 > Alternatives: `podman machine stop`, then `podman machine set --rootful`, then
@@ -289,8 +293,11 @@ podman run -it -d `
 _This section needs to be verified._
 
 Install [Visual Studio Code](https://code.visualstudio.com/) on the host (Windows).
-Suggested extensions: Container Tools, Dev Containers.
-Setting: *Dev › Containers: Docker Path* = `podman`.
+There are two ways to work inside the container:
+
+- **Remote - SSH** extension: connect to the container over SSH (host `sand-dev`, see [5.2](#52-connect)).
+- **Dev Containers** and **Container Tools** extensions: attach to the running container.
+  Setting: *Dev › Containers: Docker Path* = `podman`.
 
 ### 6.2 Visual Studio Community
 
@@ -313,7 +320,10 @@ Install [Visual Studio Community](https://visualstudio.microsoft.com/free-develo
 3. Add a configuration (*Linux-GCC-Release* or *Linux-GCC-Debug*). At the end of the page, click
    *Advanced* and set *CMake generator* to *Unix Makefiles*.
 
-**SCP/SFTP access to the container (optional)**
+### 6.3 SCP/SFTP file transfer
+
+Optional: transfer files between the host and the container over SSH, with a client that
+supports OpenSSH key authentication.
 
 - WinSCP does not work (it needs PuTTY-format keys, not OpenSSH keys).
 - MobaXterm should work (not tested).
