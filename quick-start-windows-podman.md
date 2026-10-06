@@ -118,13 +118,18 @@ If it fails with `crun: controller 'pids' is not available`, apply the workaroun
 > podman machine ssh
 > ```
 >
-> Inside the VM:
+> Inside the Podman Machine:
 >
 > ```bash
 > mkdir -p ~/.config/containers/containers.conf.d
 > printf '[containers]\ncgroups = "disabled"\n' > ~/.config/containers/containers.conf.d/cgroups.conf
 > systemctl --user restart podman.socket
 > exit
+> ```
+>
+> ```powershell
+> podman machine stop
+> podman machine start
 > ```
 >
 > Alternatives: `podman machine stop`, then `podman machine set --rootful`, then
