@@ -16,9 +16,8 @@ How to set up a `sandreco` development environment on Windows with **WSL2** and
   - [5.3 Other ways to run the container](#53-other-ways-to-run-the-container)
 - [6. Setup an IDE](#6-setup-an-ide)
   - [6.1 Visual Studio Code](#61-visual-studio-code)
-  - [6.2 Visual Studio Community](#62-visual-studio-community)
-  - [6.3 SCP/SFTP file transfer](#63-scpsftp-file-transfer)
-- [7. Sandreco](#7-sandreco)
+  - [6.2 Other IDE and file tools](#62-other-ide-and-file-tools)
+ - [7. Sandreco](#7-sandreco)
   - [7.1 Download sandreco](#71-download-sandreco)
   - [7.2 Dependencies](#72-dependencies)
   - [7.3 Build sandreco](#73-build-sandreco)
@@ -304,28 +303,48 @@ There are two ways to work inside the container:
 - **Dev Containers** and **Container Tools** extensions: attach to the running container.
   Setting: *Dev › Containers: Docker Path* = `podman`.
 
-### 6.2 Visual Studio Community
+### 6.2 Other IDE and file tools
+<details>
+<summary>Visual Studio Community (Full IDE)</summary>
 
-_This section needs to be verified._
+> ⚠️ *Section to be verified.*
 
-**Installation**
+#### 1. Installation
+1. Download [Visual Studio Community](https://visualstudio.microsoft.com/free-developer-offers/).
+2. Select the workload: **Linux, Mac, and Embedded development with C++** (under *Other sets and tools*).
+3. Recommended Language Pack: **English**.
 
-Install [Visual Studio Community](https://visualstudio.microsoft.com/free-developer-offers/) on the host.
-- Workloads → Other sets and tools → *Linux, Mac, and Embedded development with C++*
-- Language Pack: English recommended.
+#### 2. SSH Connection Configuration
+1. Run Visual Studio and click **Continue without Code** on the start window.
+2. Go to **Tools** → **Connection Manager** → **Add...**
+3. Configure the SSH target:
+   - **Host Name:** `localhost`
+   - **Port:** `2222`
+   - **Username:** `root`
+   - **Authentication Type:** Private Key (use the `id_ecdsa` file generated in step 5.1).
 
-**Edit/build the project**
+#### 3. Opening the Project and CMake
+1. Open the local source folder: **File** → **Open** → **Folder...**
+2. *Note:* Ignore the automatic CMake generation that starts and fails.
+3. In the Standard Toolbar, open the **Target System** selector → **Manage connections...** → **Add**, select the SSH target, and click **Verify**.
 
-1. Open the source folder: *File → Open → Folder...*. A CMake generation starts automatically
-   and fails: ignore it.
-2. In the Standard Toolbar, open the Target System selector (usually *Local Machine*) →
-   *Manage connections...* → *Add*, and configure an SSH target:
-   - Host Name: `localhost`, Port: `2222`, Username: `root`
-   - Authentication Type: Private Key, file: the `id_ecdsa` generated in 5.1
-3. Add a configuration (*Linux-GCC-Release* or *Linux-GCC-Debug*). At the end of the page, click
-   *Advanced* and set *CMake generator* to *Unix Makefiles*.
+#### 4. Build Configuration
+1. Next to the Target System, open the **Configuration** selector (e.g., *x64-Debug*) and add a new configuration (**Linux-GCC-Release** or **Linux-GCC-Debug**).
+2. In the scrollable options panel on the left, set:
+   - **Configuration Type:** `Release` (for Linux...Release) or `RelWithDebInfo` (for Linux...Debug).
+   - **Remote machine name:** `localhost (username=root, port=2222)`.
+3. Scroll to the bottom, click **Show advanced settings**, and set:
+   - **CMake generator:** `Unix Makefiles`
+   - **IntelliSense Mode:** `linux-gcc-x64`
 
-### 6.3 SCP/SFTP file transfer
+> ℹ️ **Important Notes:**
+> * Visual Studio will copy and sync sources to the remote server in the `$HOME/.vs` folder (including build and default install folders).
+> * For `sand-dev-cpu`, `$HOME` is `/root`.
+</details>
+
+
+<details>
+<summary>SCP/SFTP file transfer</summary>
 
 Optional: transfer files between the host and the container over SSH, with a client that
 supports OpenSSH key authentication.
@@ -336,6 +355,7 @@ supports OpenSSH key authentication.
   (`winget install SSHFS-Win.SSHFS-Win`); the GUI
   [sshfs-win-manager](https://github.com/evsar3/sshfs-win-manager) helps with configuration.
 
+</details>
 ---
 
 ## 7. Sandreco
