@@ -10,25 +10,25 @@ This is the first tagged version of sandreco-experimental ([v1.0.0](https://balt
 
 ![v1.0](uploads/v1.0.png){width="900" height="507"}
 
-# V1.1 (2026 Q2)- Fast Reconstruction
+# V1.1 (2026 Q3)- Fast Reconstruction
 
 The `fake_reco` module is split into two different modules: one for copying MC truth and one for the reco `fast_reco` , where a smearing is applied to the reconstructed common quantities (i.e. `SRInteraction`, `SRRecoParticle`).
 
 ![v1.1](uploads/v1.1.png){width="900" height="507"}
 
-# V1.2 (2026 Q3) - Fast Reconstruction with Subdetectors
+# V1.2 (2027 Q1) - Fast Reconstruction with Subdetectors
 
 The reconstruction module is split into three separate modules, one per subdetector.
 
 ![v1.2](uploads/v1.2.png){width="900" height="507"}
 
-# V1.x (2026 Q4) - Fast Reconstruction - Combined analysis
+# V1.2.x (2027 Q3) - Fast Reconstruction with a tentative realistic Combined analysis
 
 The reconstruction module is split into three separate modules, one per subdetector.
 
 ![v1.2](uploads/v1.x.png){width="900" height="507"}
 
-# V2 (TBD) - Full Implementation
+# V1.3 (2028 Q1) - Full Implementation
 
 ```mermaid
 
@@ -165,5 +165,8 @@ classDef nullObj fill:none,stroke:none,width:1px,height:1px;
 class INPUT,OUTPUT noBox
 class CAFMAKER,CAF nullObj
 
-
 ```
+
+# V2.0 (TBD) - PHLEX integration
+
+To ease the transition to the official DUNE PHLEX framework, Sandreco is modular, JSON-configured, and outputs directly to common analysis objects.

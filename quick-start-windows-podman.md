@@ -326,7 +326,7 @@ There are two ways to work inside the container:
 #### 3. Opening the Project and CMake
 1. Open the local source folder: **File** → **Open** → **Folder...**
 2. *Note:* Ignore the automatic CMake generation that starts and fails.
-3. In the Standard Toolbar, open the **Target System** selector → **Manage connections...** → **Add**, select the SSH target, and click **Verify**.
+3. In the Standard Toolbar, open the **Target System** selector → select **Localhost** or go **Manage connections...** → **Add**, select the SSH target
 
 #### 4. Build Configuration
 1. Next to the Target System, open the **Configuration** selector (e.g., *x64-Debug*) and add a new configuration (**Linux-GCC-Release** or **Linux-GCC-Debug**).
