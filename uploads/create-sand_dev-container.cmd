@@ -48,7 +48,7 @@ echo.
 
 rem Test by running it: "where" can find files that are not runnable.
 if exist "%ProgramFiles%\RedHat\Podman\podman.exe" set "PATH=%PATH%;%ProgramFiles%\RedHat\Podman"
-if exist "%LOCALAPPDATA%\Programs\Podman\podman.exe" set "PATH=%PATH%;%LOCALAPPDATA%\Programs\Podman\podman.exe"
+if exist "%LOCALAPPDATA%\Programs\Podman\podman.exe" set "PATH=%PATH%;%LOCALAPPDATA%\Programs\Podman"
 
 podman --version >nul 2>&1
 if not errorlevel 1 goto have_podman
@@ -61,7 +61,7 @@ winget install --id Podman.CLI -e --accept-source-agreements --accept-package-ag
 
 rem The new PATH is not visible in this window yet
 if exist "%ProgramFiles%\RedHat\Podman\podman.exe" set "PATH=%PATH%;%ProgramFiles%\RedHat\Podman"
-if exist "%LOCALAPPDATA%\Programs\Podman\podman.exe" set "PATH=%PATH%;%LOCALAPPDATA%\Programs\Podman\podman.exe"
+if exist "%LOCALAPPDATA%\Programs\Podman\podman.exe" set "PATH=%PATH%;%LOCALAPPDATA%\Programs\Podman"
 
 podman --version >nul 2>&1
 if errorlevel 1 set "RC=2" & set "MSG=Podman is not working. Close this window and run the script again." & goto :die
