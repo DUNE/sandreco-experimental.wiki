@@ -11,9 +11,8 @@ Set up a `sandreco` development environment on Windows using **WSL2** and **Podm
   - [3.2 Other container managers](#32-other-container-managers)
 - [4. Pull the `sand-dev` Image](#4-pull-the-sand-dev-image)
 - [5. Run the `sand-dev` Container](#5-run-the-sand-dev-container)
-  - [5.1 Create the container](#51-create-the-container)
-  - [5.2 Connect](#52-connect)
-  - [5.3 Other ways to run the container](#53-other-ways-to-run-the-container)
+  - [5.1 Recommended Setup](#51-recommended-setup)
+  - [5.2 Alternative Manual Setups](#52-alternative-manual-setups)
 - [6. Setup an IDE](#6-setup-an-ide)
   - [6.1 Visual Studio Code](#61-visual-studio-code)
   - [6.2 Other IDE and file tools](#62-other-ide-and-file-tools)
@@ -106,7 +105,7 @@ This guide recommends **Podman Desktop** (open source, daemonless).
 <details>
 <summary>Docker Desktop and Rancher Desktop (not recommended)</summary>
 
-- **Docker Desktop:** Industry standard; commercial license restrictions apply to organizations. See [5.2](#52-alternative-manual-setup) for the run command.
+- **Docker Desktop:** Industry standard; commercial license restrictions apply to organizations. See [5.2](#52-alternative-manual-setups) for the run command.
 - **Rancher Desktop:** Open source (SUSE). GUI applications do not work properly (Alpine-based VM, limited WSLg integration).
 
 </details>
