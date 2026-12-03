@@ -13,7 +13,7 @@ setlocal EnableDelayedExpansion
 :: cloned. Adds "ssh sand-dev" to .ssh\config.
 :: ================================================================
 
-set PROJECT_DIRS=sandreco-experimental sand-viewer duneanaobj
+set PROJECT_DIRS=sandreco sand-viewer duneanaobj
 
 :: Missing folders are cloned from GIT_BASE/FOLDER.git
 :: A URL_FOLDER variable overrides the URL for a FOLDER outside GIT_BASE.
