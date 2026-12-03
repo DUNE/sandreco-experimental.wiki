@@ -106,7 +106,7 @@ This guide recommends **Podman Desktop** (open source, daemonless).
 <details>
 <summary>Docker Desktop and Rancher Desktop (not recommended)</summary>
 
-- **Docker Desktop:** Industry standard; commercial license restrictions apply to organizations. See [5.3](#53-other-ways-to-run-the-container) for the run command.
+- **Docker Desktop:** Industry standard; commercial license restrictions apply to organizations. See [5.2](#52-alternative-manual-setup) for the run command.
 - **Rancher Desktop:** Open source (SUSE). GUI applications do not work properly (Alpine-based VM, limited WSLg integration).
 
 </details>
