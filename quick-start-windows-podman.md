@@ -11,7 +11,7 @@ Set up a `sandreco` development environment on Windows using **WSL2** and **Podm
   - [3.2 Other container managers](#32-other-container-managers)
 - [4. Pull the `sand-dev` Image](#4-pull-the-sand-dev-image)
 - [5. Run the `sand-dev` Container](#5-run-the-sand-dev-container)
-  - [5.1 Recommended Setup](#51-recommended-setup)
+  - [5.1 Recommended Setup](#51-recommended-setup-script-interactive-shell--ssh)
   - [5.2 Alternative Manual Setups](#52-alternative-manual-setups)
 - [6. Setup an IDE](#6-setup-an-ide)
   - [6.1 Visual Studio Code](#61-visual-studio-code)
