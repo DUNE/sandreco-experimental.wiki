@@ -101,38 +101,34 @@ Run the example container offered by Podman Desktop, or from PowerShell:
 podman run --rm quay.io/podman/hello:latest
 ```
 
-If it fails with `crun: controller 'pids' is not available`, apply the workaround below.
+⚠️ If it fails with `crun: controller 'pids' is not available`, you are hitting a known cgroup delegation bug affecting **WSL 3.0.x (early `6.18.x` kernels such as `6.18.40.1`)** with **Podman `< 6.2.0`** (fixed in Podman `6.2.0` / WSL kernel `6.18.58.1+`; see [#29874](https://github.com), [#29909](https://github.com)).
 
-> **⚠️ Temporary workaround (added 2026-10-06): `crun: controller 'pids' is not available`**
->
-> If containers fail to start with this error, you are hitting a known regression in recent WSL
-> releases (kernel 6.18.x, observed with Podman 6.1.3). Older WSL/Podman versions may not show it,
-> and it should disappear once a fixed release is out. Remove this note when that happens.
-> Upstream: [podman #29909](https://github.com/podman-container-tools/podman/issues/29909),
-> [#29874](https://github.com/podman-container-tools/podman/issues/29874).
->
-> Workaround (disables cgroup resource limits, fine for local development):
->
-> ```powershell
-> podman machine ssh
-> ```
->
-> Inside the Podman Machine:
->
-> ```bash
-> mkdir -p ~/.config/containers/containers.conf.d
-> printf '[containers]\ncgroups = "disabled"\n' > ~/.config/containers/containers.conf.d/cgroups.conf
-> systemctl --user restart podman.socket
-> exit
-> ```
->
-> ```powershell
-> podman machine stop
-> podman machine start
-> ```
->
-> Alternatives: `podman machine stop`, then `podman machine set --rootful`, then
-> `podman machine start`; or the Hyper-V provider instead of WSL.
+**Fix:** Run `wsl --update`, upgrade Podman to **`6.2.0+`**, and restart the machine (`podman machine stop && podman machine start`).
+
+<details>
+<summary>Workaround if you cannot upgrade (disables cgroup limits)</summary>
+
+Run inside the Podman Machine (`podman machine ssh`):
+
+```bash
+mkdir -p ~/.config/containers/containers.conf.d
+printf '[containers]\ncgroups = "disabled"\n' > ~/.config/containers/containers.conf.d/cgroups.conf
+systemctl --user restart podman.socket
+exit
+```
+
+Then restart the machine from PowerShell:
+
+```powershell
+podman machine stop
+podman machine start
+```
+
+*(Alternative: use the Hyper-V provider instead of WSL. Note that `--rootful` does not fix this issue.)*
+
+</details>
+
+
 
 **Reset Podman**
 
